@@ -33,6 +33,9 @@ public sealed class PlayerShooting : MonoBehaviour
     [Min(0f)]
     [SerializeField] private float impactNoiseRadius = 4f;
 
+    [Header("Effects")]
+    [SerializeField] private GameObject bulletImpactPrefab;
+
     private PlayerInput input;
     private float nextShotTime;
     private bool hadGameplayControl;
@@ -136,6 +139,16 @@ public sealed class PlayerShooting : MonoBehaviour
         ))
         {
             return;
+        }
+        if (bulletImpactPrefab != null)
+        {
+            GameObject impact = Instantiate(
+                bulletImpactPrefab,
+                hit.point,
+                Quaternion.identity
+            );
+
+            Destroy(impact, 5f);
         }
 
         NoiseSystem.Emit(
