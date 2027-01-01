@@ -18,6 +18,7 @@ public sealed class PlayerInput : MonoBehaviour
     public bool SprintHeld { get; private set; }
     public bool FireTriggered { get; private set; }
     public bool FireHeld { get; private set; }
+    public bool AimHeld { get; private set; }
 
     private InputActionMap actionMap;
     private InputAction moveAction;
@@ -26,6 +27,7 @@ public sealed class PlayerInput : MonoBehaviour
     private InputAction jumpAction;
     private InputAction sprintAction;
     private InputAction fireAction;
+    private InputAction aimAction;
 
     private void Awake()
     {
@@ -57,6 +59,7 @@ public sealed class PlayerInput : MonoBehaviour
         SprintHeld = sprintAction.IsPressed();
         FireTriggered = fireAction.WasPressedThisFrame();
         FireHeld = fireAction.IsPressed();
+        AimHeld = aimAction != null && aimAction.IsPressed();
     }
 
     private bool ResolveActions()
@@ -84,6 +87,15 @@ public sealed class PlayerInput : MonoBehaviour
         jumpAction = actionMap.FindAction("Jump", false);
         sprintAction = actionMap.FindAction("Sprint", false);
         fireAction = actionMap.FindAction("Fire", false);
+        aimAction = actionMap.FindAction("Aim", false);
+
+        if (aimAction == null)
+        {
+            Debug.LogWarning(
+                $"Add an Aim action to '{actionMapName}' to enable aiming.",
+                this
+            );
+        }
 
         if (moveAction == null || lookAction == null
             || crouchAction == null || jumpAction == null
@@ -110,5 +122,6 @@ public sealed class PlayerInput : MonoBehaviour
         SprintHeld = false;
         FireTriggered = false;
         FireHeld = false;
+        AimHeld = false;
     }
 }
